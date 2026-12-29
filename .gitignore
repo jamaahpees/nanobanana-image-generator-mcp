@@ -1,0 +1,9 @@
+node_modules/
+*.key
+.env
+.env.local
+.tmp*/
+manifest-*.json
+*.log
+.DS_Store
+Thumbs.db

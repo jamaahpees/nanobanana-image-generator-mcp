@@ -1,0 +1,23 @@
+{
+  "name": "gemini-image-generator-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for generating structured image assets via a 9Router-compatible OpenAI images endpoint.",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "gemini-image-generator-mcp": "index.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "license": "MIT"
+}
