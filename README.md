@@ -1,4 +1,4 @@
-# Gemini-Image-Generator MCP
+# NanoBanana-Image-Generator MCP
 
 Local MCP server (stdio) for generating structured image assets through a 9Router-compatible OpenAI images endpoint (`POST /v1/images/generations`).
 
@@ -20,21 +20,21 @@ Local MCP server (stdio) for generating structured image assets through a 9Route
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/jamaahpees/gemini-image-generator-mcp/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/jamaahpees/nanobanana-image-generator-mcp/main/install.ps1 | iex
 ```
 
 Linux / macOS:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/jamaahpees/gemini-image-generator-mcp/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/jamaahpees/nanobanana-image-generator-mcp/main/install.sh | bash
 ```
 
 The installer:
 1. Checks Node >= 18.
-2. Copies the server to `~/.config/opencode/mcp/gemini-image` (override with `-TargetDir` / `TARGET_DIR`).
+2. Copies the server to `~/.config/opencode/mcp/nanobanana-image` (override with `-TargetDir` / `TARGET_DIR`).
 3. Runs `npm ci --omit=dev`.
-4. Stores the API key in `~/.config/opencode/9router-local.key` (skipped if env `GEMINI_IMAGE_API_KEY` is set or the file already exists).
-5. Registers `Gemini-Image-Generator` in `~/.config/opencode/opencode.jsonc` (with a timestamped backup) when possible.
+4. Stores the API key in `~/.config/opencode/9router-local.key` (skipped if env `NANOBANANA_IMAGE_API_KEY` is set or the file already exists).
+5. Registers `NanoBanana-Image-Generator` in `~/.config/opencode/opencode.jsonc` (with a timestamped backup) when possible.
 6. Runs a stdio smoke test (`initialize` + `tools/list`).
 
 Restart opencode after install.
@@ -42,17 +42,17 @@ Restart opencode after install.
 ## Manual install
 
 ```bash
-git clone https://github.com/jamaahpees/gemini-image-generator-mcp.git
-cd gemini-image-generator-mcp
+git clone https://github.com/jamaahpees/nanobanana-image-generator-mcp.git
+cd nanobanana-image-generator-mcp
 npm ci --omit=dev
 ```
 
 Register in `~/.config/opencode/opencode.jsonc` under `mcp.servers`:
 
 ```jsonc
-"Gemini-Image-Generator": {
+"NanoBanana-Image-Generator": {
   "type": "local",
-  "command": ["node", "C:\\Users\\<you>\\.config\\opencode\\mcp\\gemini-image\\index.js"]
+  "command": ["node", "C:\\Users\\<you>\\.config\\opencode\\mcp\\nanobanana-image\\index.js"]
 }
 ```
 
@@ -62,17 +62,17 @@ Set the key (one line, no spaces):
 Set-Content -Path "$HOME\.config\opencode\9router-local.key" -Value "<your-key>" -NoNewline -Encoding ascii
 ```
 
-Or set `GEMINI_IMAGE_API_KEY` in the MCP server environment.
+Or set `NANOBANANA_IMAGE_API_KEY` in the MCP server environment.
 
 ## Configuration
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `GEMINI_IMAGE_API_KEY` | unset | API key. Wins over key file. |
-| `GEMINI_IMAGE_KEY_FILE` | `~/.config/opencode/9router-local.key` | File with one-line API key. |
-| `GEMINI_IMAGE_BASE_URL` | `http://localhost:20128/v1` | Router base URL. |
-| `GEMINI_IMAGE_TEMP_DIR` | `D:\tmp\gemini-image` (Windows), `<tmpdir>/gemini-image` (other) | Temp workspace. |
-| `GEMINI_IMAGE_TIMEOUT_MS` | `180000` | Per-request timeout. |
+| `NANOBANANA_IMAGE_API_KEY` | unset | API key. Wins over key file. |
+| `NANOBANANA_IMAGE_KEY_FILE` | `~/.config/opencode/9router-local.key` | File with one-line API key. |
+| `NANOBANANA_IMAGE_BASE_URL` | `http://localhost:20128/v1` | Router base URL. |
+| `NANOBANANA_IMAGE_TEMP_DIR` | `D:\tmp\nanobanana-image` (Windows), `<tmpdir>/nanobanana-image` (other) | Temp workspace. |
+| `NANOBANANA_IMAGE_TIMEOUT_MS` | `180000` | Per-request timeout. |
 
 ## Tool: `generate_asset`
 
@@ -109,7 +109,7 @@ Only two parameters are required. Everything else is auto-filled by the server w
 | `rows` / `cols` | int 1-16 | required for `grid`; `rows * cols` must equal `batch_count` |
 | `output_mode` | `whole`, `split` | `whole` |
 | `format` | `png`, `jpg`, `webp` | `png` |
-| `model` | `ag/gemini-3.1-flash-image`, `ag/gemini-2.5-flash` | `ag/gemini-3.1-flash-image` |
+| `model` | `nb/nanobanana-flash`, `nb/nanobanana-pro` | `nb/nanobanana-flash` |
 
 Composed prompt:
 
@@ -156,7 +156,7 @@ Composed prompt must be at least 40 words.
 
 ```bash
 npm test
-node test/smoke.mjs '{"request":"icon landing page personal branding minimalis","output_dir":"D:\\tmp\\gemini-image-test\\icons"}'
+node test/smoke.mjs '{"request":"icon landing page personal branding minimalis","output_dir":"D:\\tmp\\nanobanana-image-test\\icons"}'
 ```
 
 `test/smoke.mjs` runs a real stdio session (`initialize` -> `tools/list` -> optional `tools/call`).

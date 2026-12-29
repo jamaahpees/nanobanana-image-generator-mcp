@@ -9,7 +9,7 @@ import os from "node:os";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 
-export const MODELS = ["ag/gemini-3.1-flash-image", "ag/gemini-2.5-flash"];
+export const MODELS = ["nb/nanobanana-flash", "nb/nanobanana-pro"];
 export const CATEGORIES = ["website_asset", "social_media", "print", "app_ui"];
 export const DEFAULT_NEGATIVE =
   "text, watermark, blurry, deformed, extra limbs, low contrast, cluttered background";
@@ -119,11 +119,11 @@ export function composePrompt(f) {
 }
 
 export function readApiKey() {
-  if (process.env.GEMINI_IMAGE_API_KEY && process.env.GEMINI_IMAGE_API_KEY.trim()) {
-    return process.env.GEMINI_IMAGE_API_KEY.trim();
+  if (process.env.NANOBANANA_IMAGE_API_KEY && process.env.NANOBANANA_IMAGE_API_KEY.trim()) {
+    return process.env.NANOBANANA_IMAGE_API_KEY.trim();
   }
   const keyFile =
-    process.env.GEMINI_IMAGE_KEY_FILE ||
+    process.env.NANOBANANA_IMAGE_KEY_FILE ||
     path.join(os.homedir(), ".config", "opencode", "9router-local.key");
   try {
     const raw = fsSync.readFileSync(keyFile, "utf8");
@@ -133,18 +133,18 @@ export function readApiKey() {
     // fall through to error below
   }
   throw new Error(
-    `API key not found. Set GEMINI_IMAGE_API_KEY or put the key in ${keyFile}.`
+    `API key not found. Set NANOBANANA_IMAGE_API_KEY or put the key in ${keyFile}.`
   );
 }
 
 export function getConfig() {
-  const baseUrl = (process.env.GEMINI_IMAGE_BASE_URL || "http://localhost:20128/v1").replace(/\/+$/, "");
+  const baseUrl = (process.env.NANOBANANA_IMAGE_BASE_URL || "http://localhost:20128/v1").replace(/\/+$/, "");
   const tempRoot =
-    process.env.GEMINI_IMAGE_TEMP_DIR ||
+    process.env.NANOBANANA_IMAGE_TEMP_DIR ||
     (process.platform === "win32"
-      ? "D:\\tmp\\gemini-image"
-      : path.join(os.tmpdir(), "gemini-image"));
-  const timeoutMs = Number(process.env.GEMINI_IMAGE_TIMEOUT_MS || 180000);
+      ? "D:\\tmp\\nanobanana-image"
+      : path.join(os.tmpdir(), "nanobanana-image"));
+  const timeoutMs = Number(process.env.NANOBANANA_IMAGE_TIMEOUT_MS || 180000);
   return { baseUrl, tempRoot, timeoutMs };
 }
 
@@ -465,22 +465,22 @@ export const toolInputSchema = z
     cols: z.number().int().min(1).max(16).optional().describe("Grid cols (layout=grid only)."),
     output_mode: z.enum(["whole", "split"]).optional().describe("whole = original resolution, no crop; split = crop/resize to width x height. Default whole."),
     format: z.enum(["png", "jpg", "webp"]).optional().describe("Output format for split mode. Default png."),
-    model: z.enum(MODELS).optional().describe("Image model. Default ag/gemini-3.1-flash-image."),
+    model: z.enum(MODELS).optional().describe("Image model. Default nb/nanobanana-flash."),
   })
   .strict();
 
 export function createServer() {
   const server = new McpServer({
-    name: "Gemini-Image-Generator",
-    version: "1.0.0",
+    name: "NanoBanana-Image-Generator",
+    version: "1.1.0",
   });
 
   server.registerTool(
     "generate_asset",
     {
-      title: "Generate image asset",
+      title: "Generate NanoBanana image asset",
       description:
-        "Generate structured image assets through a 9Router-compatible /v1/images/generations endpoint. " +
+        "Generate structured image assets with NanoBanana models (nb/nanobanana-flash, nb/nanobanana-pro) through a 9Router-compatible /v1/images/generations endpoint. " +
         "Only request and output_dir are required; prompt stages, size, batch, layout, crop mode and format " +
         "are auto-filled when omitted. Prompt stages are composed global -> specific -> detail, negative_prompt " +
         "is merged into the prompt as 'Avoid: ...'. Results are written to output_dir with a manifest and returned " +
@@ -508,5 +508,5 @@ if (isMain) {
   const server = createServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("[Gemini-Image-Generator] MCP server ready on stdio");
+  console.error("[NanoBanana-Image-Generator] MCP server ready on stdio");
 }

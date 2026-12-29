@@ -1,11 +1,11 @@
 {
-  "name": "gemini-image-generator-mcp",
-  "version": "1.0.0",
-  "description": "MCP server for generating structured image assets via a 9Router-compatible OpenAI images endpoint.",
+  "name": "nanobanana-image-generator-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for generating structured image assets with NanoBanana models via a 9Router-compatible OpenAI images endpoint.",
   "type": "module",
   "main": "index.js",
   "bin": {
-    "gemini-image-generator-mcp": "index.js"
+    "nanobanana-image-generator-mcp": "index.js"
   },
   "scripts": {
     "start": "node index.js",

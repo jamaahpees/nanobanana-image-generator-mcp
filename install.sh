@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Gemini-Image-Generator MCP installer (Linux / macOS)
-# Usage: curl -fsSL https://raw.githubusercontent.com/jamaahpees/gemini-image-generator-mcp/main/install.sh | bash
+# NanoBanana-Image-Generator MCP installer (Linux / macOS)
+# Usage: curl -fsSL https://raw.githubusercontent.com/jamaahpees/nanobanana-image-generator-mcp/main/install.sh | bash
 set -euo pipefail
 
-TARGET_DIR="${TARGET_DIR:-$HOME/.config/opencode/mcp/gemini-image}"
-REPO_URL="${REPO_URL:-https://github.com/jamaahpees/gemini-image-generator-mcp.git}"
+TARGET_DIR="${TARGET_DIR:-$HOME/.config/opencode/mcp/nanobanana-image}"
+REPO_URL="${REPO_URL:-https://github.com/jamaahpees/nanobanana-image-generator-mcp.git}"
 CONFIG_DIR="$HOME/.config/opencode"
 KEY_FILE="$CONFIG_DIR/9router-local.key"
 
@@ -29,7 +29,7 @@ else
     SOURCE_DIR="$CLEANUP_DIR/repo"
   else
     step "Downloading repository archive"
-    URL="https://github.com/jamaahpees/gemini-image-generator-mcp/archive/refs/heads/main.tar.gz"
+    URL="https://github.com/jamaahpees/nanobanana-image-generator-mcp/archive/refs/heads/main.tar.gz"
     if command -v curl >/dev/null 2>&1; then
       curl -fsSL "$URL" | tar -xz -C "$CLEANUP_DIR"
     elif command -v wget >/dev/null 2>&1; then
@@ -58,8 +58,8 @@ step "Installing production dependencies"
 
 mkdir -p "$CONFIG_DIR"
 step "Configuring API key"
-if [ -n "${GEMINI_IMAGE_API_KEY:-}" ]; then
-  echo "Using GEMINI_IMAGE_API_KEY from environment (key file not touched)."
+if [ -n "${NANOBANANA_IMAGE_API_KEY:-}" ]; then
+  echo "Using NANOBANANA_IMAGE_API_KEY from environment (key file not touched)."
 elif [ -f "$KEY_FILE" ]; then
   echo "Key file already exists: $KEY_FILE (kept)."
 else
@@ -78,14 +78,14 @@ node - "$TARGET_DIR/index.js" "$CONFIG_DIR/opencode.jsonc" <<'NODE'
 const fs = require("fs");
 const indexPath = process.argv[2];
 const cfgPath = process.argv[3];
-const snippet = `      "Gemini-Image-Generator": {\n        "type": "local",\n        "command": ["node", ${JSON.stringify(indexPath)}]\n      },`;
+const snippet = `      "NanoBanana-Image-Generator": {\n        "type": "local",\n        "command": ["node", ${JSON.stringify(indexPath)}]\n      },`;
 if (!fs.existsSync(cfgPath)) {
   console.log("opencode.jsonc not found. Add this under mcp.servers manually:\n" + snippet);
   process.exit(0);
 }
 const text = fs.readFileSync(cfgPath, "utf8");
-if (text.includes('"Gemini-Image-Generator"')) {
-  console.log("Gemini-Image-Generator already registered.");
+if (text.includes('"NanoBanana-Image-Generator"')) {
+  console.log("NanoBanana-Image-Generator already registered.");
   process.exit(0);
 }
 const m = /"servers"\s*:\s*\{/.exec(text);
@@ -116,5 +116,5 @@ fi
 [ -n "$CLEANUP_DIR" ] && rm -rf "$CLEANUP_DIR"
 
 echo ""
-echo "Done. Restart opencode, then call MCP server 'Gemini-Image-Generator' tool 'generate_asset'."
+echo "Done. Restart opencode, then call MCP server 'NanoBanana-Image-Generator' tool 'generate_asset'."
 echo 'Example: {"request":"icon landing page personal branding minimalis","output_dir":"/abs/path/assets/icons"}'

@@ -1,4 +1,4 @@
-# Arsitektur — Gemini-Image-Generator MCP
+# Arsitektur — NanoBanana-Image-Generator MCP
 
 ## Komponen
 
@@ -23,7 +23,7 @@ output_dir (final) + temp run dir (dihapus saat sukses)
 
 | Fungsi | Tanggung jawab |
 |---|---|
-| `readApiKey` | Env `GEMINI_IMAGE_API_KEY` -> file `GEMINI_IMAGE_KEY_FILE` -> default `~/.config/opencode/9router-local.key`. |
+| `readApiKey` | Env `NANOBANANA_IMAGE_API_KEY` -> file `NANOBANANA_IMAGE_KEY_FILE` -> default `~/.config/opencode/9router-local.key`. |
 | `getConfig` | Base URL, temp root, timeout dari env. |
 | `resolveFields` | Auto-fill 10 field prompt; tolak field yang diberikan tapi di bawah minimum kata. |
 | `composePrompt` | Rangkai prompt final; gabung negative sebagai `Avoid: ...`. |
@@ -49,11 +49,11 @@ output_dir (final) + temp run dir (dihapus saat sukses)
 
 | Env | Default | Catatan |
 |---|---|---|
-| `GEMINI_IMAGE_API_KEY` | - | Prioritas pertama. |
-| `GEMINI_IMAGE_KEY_FILE` | `~/.config/opencode/9router-local.key` | Dibaca jika env key kosong. |
-| `GEMINI_IMAGE_BASE_URL` | `http://localhost:20128/v1` | Trailing slash dipangkas. |
-| `GEMINI_IMAGE_TEMP_DIR` | `D:\tmp\gemini-image` (Windows), `<tmpdir>/gemini-image` | Root workspace temp. |
-| `GEMINI_IMAGE_TIMEOUT_MS` | `180000` | Timeout per request. |
+| `NANOBANANA_IMAGE_API_KEY` | - | Prioritas pertama. |
+| `NANOBANANA_IMAGE_KEY_FILE` | `~/.config/opencode/9router-local.key` | Dibaca jika env key kosong. |
+| `NANOBANANA_IMAGE_BASE_URL` | `http://localhost:20128/v1` | Trailing slash dipangkas. |
+| `NANOBANANA_IMAGE_TEMP_DIR` | `D:\tmp\nanobanana-image` (Windows), `<tmpdir>/nanobanana-image` | Root workspace temp. |
+| `NANOBANANA_IMAGE_TIMEOUT_MS` | `180000` | Timeout per request. |
 
 ## Keputusan Desain
 

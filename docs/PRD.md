@@ -1,4 +1,4 @@
-# PRD — Gemini-Image-Generator MCP
+# PRD — NanoBanana-Image-Generator MCP
 
 Versi: 1.0.0
 Tanggal: 2026-12-29
@@ -6,7 +6,7 @@ Status: Final
 
 ## 1. Ringkasan
 
-Gemini-Image-Generator adalah MCP server lokal (stdio) yang membungkus endpoint gambar 9Router (`POST /v1/images/generations`). Server menerima brief singkat, merakit prompt detail terstruktur (global -> spesifik -> detail), menggabungkan negative prompt, mengatur ukuran/batch/potong, menyimpan hasil ke folder yang wajib ditentukan, dan mengembalikan lokasi file dalam bentuk path Windows dan URL `file://`.
+NanoBanana-Image-Generator adalah MCP server lokal (stdio) yang membungkus endpoint gambar 9Router (`POST /v1/images/generations`). Server menerima brief singkat, merakit prompt detail terstruktur (global -> spesifik -> detail), menggabungkan negative prompt, mengatur ukuran/batch/potong, menyimpan hasil ke folder yang wajib ditentukan, dan mengembalikan lokasi file dalam bentuk path Windows dan URL `file://`.
 
 ## 2. Latar Belakang
 
@@ -45,7 +45,7 @@ Generate gambar lewat LLM sering menghasilkan prompt pendek, inkonsisten, tanpa 
 
 ### 6.1 Tool
 
-Nama server: `Gemini-Image-Generator`.
+Nama server: `NanoBanana-Image-Generator`.
 Nama tool: `generate_asset`.
 Input divalidasi Zod strict; field tak dikenal ditolak.
 
@@ -92,7 +92,7 @@ Aturan:
 | `rows`, `cols` | 1-16; `rows*cols == batch_count`; hanya untuk `grid` | - |
 | `output_mode` | `whole` / `split` | `whole` |
 | `format` | `png` / `jpg` / `webp` | `png` |
-| `model` | `ag/gemini-3.1-flash-image`, `ag/gemini-2.5-flash` | `ag/gemini-3.1-flash-image` |
+| `model` | `nb/nanobanana-flash`, `nb/nanobanana-pro` | `nb/nanobanana-flash` |
 
 ### 6.5 Request ke router
 
@@ -129,7 +129,7 @@ Body:
 
 ### 6.7 Temp dan output
 
-- Temp root: `GEMINI_IMAGE_TEMP_DIR` atau `D:\tmp\gemini-image` (Windows) / `<os tmpdir>/gemini-image`.
+- Temp root: `NANOBANANA_IMAGE_TEMP_DIR` atau `D:\tmp\nanobanana-image` (Windows) / `<os tmpdir>/nanobanana-image`.
 - Tiap run: `<temp root>/<timestamp>-<rand>/raw/`.
 - File final di-move ke `output_dir`; jika beda drive, copy + unlink.
 - Sukses -> folder temp run dihapus. Gagal -> folder temp disimpan dan path-nya disebut di error.
@@ -188,7 +188,7 @@ request + output_dir
 
 ## 10. Keamanan
 
-- Key hanya dari env `GEMINI_IMAGE_API_KEY` atau file `GEMINI_IMAGE_KEY_FILE` (default `~/.config/opencode/9router-local.key`).
+- Key hanya dari env `NANOBANANA_IMAGE_API_KEY` atau file `NANOBANANA_IMAGE_KEY_FILE` (default `~/.config/opencode/9router-local.key`).
 - Key tidak ditulis di source, config repo, argumen command, atau log.
 - `.gitignore` memblokir `*.key`, `.env`, `manifest-*.json`.
 - Key yang pernah bocor di chat wajib di-rotate.
@@ -199,7 +199,7 @@ request + output_dir
 2. `initialize` + `tools/list` menampilkan tool `generate_asset`.
 3. Request + `output_dir` absolut menghasilkan file di folder itu + manifest.
 4. Grid 2x2 + split 256x256 menghasilkan 4 file 256x256 PNG.
-5. Single + split + webp + model 2.5 menghasilkan file webp sesuai ukuran.
+5. Single + split + webp + model `nb/nanobanana-pro` menghasilkan file webp sesuai ukuran.
 6. `output_dir` relatif ditolak.
 7. Temp run terhapus setelah sukses.
 8. Output selalu memuat folder URL dan URL tiap file.

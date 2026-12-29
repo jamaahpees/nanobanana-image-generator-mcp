@@ -1,8 +1,8 @@
-# Gemini-Image-Generator MCP installer (Windows PowerShell)
-# Usage: irm https://raw.githubusercontent.com/jamaahpees/gemini-image-generator-mcp/main/install.ps1 | iex
+# NanoBanana-Image-Generator MCP installer (Windows PowerShell)
+# Usage: irm https://raw.githubusercontent.com/jamaahpees/nanobanana-image-generator-mcp/main/install.ps1 | iex
 param(
-  [string]$TargetDir = (Join-Path $HOME ".config\opencode\mcp\gemini-image"),
-  [string]$RepoUrl = "https://github.com/jamaahpees/gemini-image-generator-mcp.git",
+  [string]$TargetDir = (Join-Path $HOME ".config\opencode\mcp\nanobanana-image"),
+  [string]$RepoUrl = "https://github.com/jamaahpees/nanobanana-image-generator-mcp.git",
   [switch]$SkipRegister,
   [switch]$SkipSmokeTest
 )
@@ -31,7 +31,7 @@ if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "index.js"))) {
   } else {
     Write-Step "Downloading repository archive"
     $zip = Join-Path $tmp "repo.zip"
-    Invoke-WebRequest -Uri "https://github.com/jamaahpees/gemini-image-generator-mcp/archive/refs/heads/main.zip" -OutFile $zip
+    Invoke-WebRequest -Uri "https://github.com/jamaahpees/nanobanana-image-generator-mcp/archive/refs/heads/main.zip" -OutFile $zip
     Expand-Archive -Path $zip -DestinationPath $tmp -Force
     $sourceDir = (Get-ChildItem $tmp -Directory | Where-Object { Test-Path (Join-Path $_.FullName "index.js") } | Select-Object -First 1).FullName
     if (-not $sourceDir) { throw "Could not locate index.js in downloaded archive." }
@@ -66,8 +66,8 @@ New-Item -ItemType Directory -Force -Path $configDir | Out-Null
 $keyFile = Join-Path $configDir "9router-local.key"
 
 Write-Step "Configuring API key"
-if ($env:GEMINI_IMAGE_API_KEY -and $env:GEMINI_IMAGE_API_KEY.Trim()) {
-  Write-Host "Using GEMINI_IMAGE_API_KEY from environment (key file not touched)."
+if ($env:NANOBANANA_IMAGE_API_KEY -and $env:NANOBANANA_IMAGE_API_KEY.Trim()) {
+  Write-Host "Using NANOBANANA_IMAGE_API_KEY from environment (key file not touched)."
 } elseif (Test-Path $keyFile) {
   Write-Host "Key file already exists: $keyFile (kept)."
 } else {
@@ -85,7 +85,7 @@ if ($env:GEMINI_IMAGE_API_KEY -and $env:GEMINI_IMAGE_API_KEY.Trim()) {
 
 $entryPath = (Join-Path $TargetDir "index.js") -replace "\\", "\\"
 $snippet = @"
-      "Gemini-Image-Generator": {
+      "NanoBanana-Image-Generator": {
         "type": "local",
         "command": ["node", "$entryPath"]
       }
@@ -99,8 +99,8 @@ if (-not $SkipRegister) {
     Write-Host $snippet
   } else {
     $text = Get-Content $cfg -Raw
-    if ($text -match '"Gemini-Image-Generator"') {
-      Write-Host "Gemini-Image-Generator already registered."
+    if ($text -match '"NanoBanana-Image-Generator"') {
+      Write-Host "NanoBanana-Image-Generator already registered."
     } else {
       $m = [regex]::Match($text, '"servers"\s*:\s*\{')
       if ($m.Success) {
@@ -137,5 +137,5 @@ if ($sourceDir -and ($sourceDir -ne $PSScriptRoot)) {
 }
 
 Write-Host ""
-Write-Host "Done. Restart opencode, then call MCP server 'Gemini-Image-Generator' tool 'generate_asset'." -ForegroundColor Green
+Write-Host "Done. Restart opencode, then call MCP server 'NanoBanana-Image-Generator' tool 'generate_asset'." -ForegroundColor Green
 Write-Host "Example arguments: {`"request`":`"icon landing page personal branding minimalis`",`"output_dir`":`"C:\\project\\brand\\assets\\icons`"}"
