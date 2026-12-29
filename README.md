@@ -29,6 +29,8 @@ Linux / macOS:
 curl -fsSL https://raw.githubusercontent.com/jamaahpees/nanobanana-image-generator-mcp/main/install.sh | bash
 ```
 
+Coding agents: see [AGENTS.md](AGENTS.md) for a copy-paste fast install and verification guide.
+
 The installer:
 1. Checks Node >= 18.
 2. Copies the server to `~/.config/opencode/mcp/nanobanana-image` (override with `-TargetDir` / `TARGET_DIR`).

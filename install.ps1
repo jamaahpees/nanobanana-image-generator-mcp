@@ -40,7 +40,7 @@ if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "index.js"))) {
 
 Write-Step "Installing server files to $TargetDir"
 New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
-foreach ($file in @("index.js", "package.json", "package-lock.json", "README.md", "LICENSE", ".env.example", ".gitignore")) {
+foreach ($file in @("index.js", "package.json", "package-lock.json", "README.md", "AGENTS.md", "LICENSE", ".env.example", ".gitignore")) {
   $src = Join-Path $sourceDir $file
   if (Test-Path $src) { Copy-Item $src (Join-Path $TargetDir $file) -Force }
 }

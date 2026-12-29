@@ -43,7 +43,7 @@ fi
 
 step "Installing server files to $TARGET_DIR"
 mkdir -p "$TARGET_DIR"
-for f in index.js package.json package-lock.json README.md LICENSE .env.example .gitignore; do
+for f in index.js package.json package-lock.json README.md AGENTS.md LICENSE .env.example .gitignore; do
   [ -f "$SOURCE_DIR/$f" ] && cp "$SOURCE_DIR/$f" "$TARGET_DIR/$f"
 done
 for d in docs test; do
